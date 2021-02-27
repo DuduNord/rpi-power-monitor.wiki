@@ -19,11 +19,21 @@ Once you are in the CLI, you can first check if you can find the database with `
 You can type ``` influx --help ``` to get the possible commands. you can see that you can change the result format by addin/changing ``` -format 'json' ``` or ``` -format 'csv' ``` (column is the default one, so adding this or use no format would give the same thing)
 
 ### Deep in the query detail ### 
-I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day.  Let's try to understand a bit.
+I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day : 
+
+"You can formulate an aggregation/selection of what you want to see in that given hour so that you end up with having one value per hour. For example, (mean/max/count number of checkin-checkouts in that hour for a given person, which may be what you are looking for, or that you may use to identify the days that you would like to them individually query to see what happened there).
+
+For example, I want to obtain the measurement of electricity consumption daily from 00:00 to 06:00 a.m. I make a first subquery that divides the measurements grouping by 6 hours starting at 00:00 of a given date. Then in the main query, I group by 24 hours and I select the first value (first query). 
+
+If you want 2-4 pm, so 14:00-16:00, you need to first group by 2 hours in the subquery, then offseting the set by 14h so that it starts at 14:00.. (second query)" 
+
 ```
 SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time > 
         '2017-01-01' GROUP BY time(6h) )           WHERE time > '2017-01-01'           GROUP BY time(24h)
 SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time >
         '2017-01-01T14:00:00Z' GROUP BY time(2h) ) WHERE time > '2017-01-01T14:00:00Z' GROUP BY time(24h,14h)
 ```
-Everything seems to be around time and how we can group this time. Seems logic, isn't it ? 
+Let's try to understand a bit. Everything seems to be around time and how we can group this time. Seems logic, isn't it ? 
+Let's see what I want to do : my energy does cost more between 7AM and 11PM. So i need to sum the energy in this range and outside this range, everyday.
+
+From the query/webpage above, the 
