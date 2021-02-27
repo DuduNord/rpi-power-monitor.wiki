@@ -21,6 +21,9 @@ You can type ``` influx --help ``` to get the possible commands. you can see tha
 ### Deep in the query detail ### 
 I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day.  Let's try to understand a bit.
 ```
-SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time > '2017-01-01' GROUP BY time(6h) ) WHERE time > '2017-01-01' GROUP BY time(24h)
-SELECT first("mean") FROM ( SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time > '2017-01-01T14:00:00Z' GROUP BY time(2h) ) WHERE time > '2017-01-01T14:00:00Z' GROUP BY time(24h,14h)
+SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time > 
+        '2017-01-01' GROUP BY time(6h) )           WHERE time > '2017-01-01'           GROUP BY time(24h)
+SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename" = 'Electricity' AND "deviceid" = '0_5'  AND time >
+        '2017-01-01T14:00:00Z' GROUP BY time(2h) ) WHERE time > '2017-01-01T14:00:00Z' GROUP BY time(24h,14h)
 ```
+Everything seems to be around time and how we can group this time. Seems logic, isn't it ? 
