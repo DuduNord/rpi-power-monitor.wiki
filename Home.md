@@ -34,7 +34,8 @@ SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename"
         '2017-01-01T14:00:00Z' GROUP BY time(2h) ) WHERE time > '2017-01-01T14:00:00Z' GROUP BY time(24h,14h)
 ```
 Let's try to understand a bit. Everything seems to be around time and how we can group this time. Seems logic, isn't it ? 
-Let's also remind what I want to do : my energy does cost more between 7AM and 11PM. But there are 2 other power ranges : super cheap from 2 to 6AM and cheap only from 11pm to 2AM and from 6AM to 7AM. So i need to sum the energy in these ranges, everyday.
+
+Let's also remind what I want to do : my energy does cost more between 7AM and 11PM. But there are 2 other power ranges : super cheap from 2 to 6AM and cheap only from 11PM to 2AM and from 6AM to 7AM. So i need to sum the energy in these ranges, everyday.
 
 From the query/webpage above and Influx help (https://docs.influxdata.com/influxdb/v1.7/query_language/data_exploration/#group-by-time-intervals-and-fill), the process would be : 
 1a) Create one query that will add for a fixe time range, starting when we want 
