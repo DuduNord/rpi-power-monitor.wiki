@@ -38,13 +38,13 @@ Let's try to understand a bit. Everything seems to be around time and how we can
 Let's also remind what I want to do : my energy does cost more between 7AM and 11PM. But there are 2 other power ranges : super cheap from 2 to 6AM and cheap only from 11PM to 2AM and from 6AM to 7AM. So i need to sum the energy in these ranges, everyday.
 
 From the query/webpage above and Influx help (https://docs.influxdata.com/influxdb/v1.7/query_language/data_exploration/#group-by-time-intervals-and-fill), the process would be : 
-1) Create one query that will calculate the energy (in KW) per hour (1rst query reports the total, second query report the timeline graph):
+1) Create one query that will calculate the energy per hour (in KW/h) (1rst query reports the total, second query report the timeline graph):
 
 ```
 select sum("integral") from (SELECT integral("power") /3600000 FROM "raw_cts" WHERE ("ct" = '5') AND $timeFilter GROUP BY time(1h))
 SELECT integral("power") /3600000 FROM "raw_cts" WHERE ("ct" = '5') AND $timeFilter GROUP BY time(1h)
 ```
-Note : to get the result in W, and let Grafana convert it to kW, you can divide by 3600, instead of 3600000
+Note : to get the result in W/h, and let Grafana convert it to kW/h, you can divide by 3600, instead of 3600000
 
 2) Create the top query that will select the first value of a time range every day (this is then important to start the previous query at the right timing, here 11PM) : 
 ```
@@ -75,6 +75,17 @@ In my case, I will need 4 periods :
 
 - 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
 
-
+ 
 
 4) Add all queries and apply a price on them.
+
+### Grafana interface ###
+
+When I checked the different tools, I found that we can really customise the panels. And also make some calculation.
+
+#### GRAPH ####
+
+The graph is used to get an overview over a time range. What you can customise : 
+
+- you can add many different queries (starting from A) to see on a same graph different curves. You can for example see on a same graph all the period you would have to create
+
