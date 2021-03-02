@@ -76,4 +76,5 @@ In my case, I will need 4 periods :
 - 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
 
 
+
 4) Add all queries and apply a price on them.
