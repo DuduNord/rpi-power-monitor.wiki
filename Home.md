@@ -62,12 +62,18 @@ Note : the GROUP BY does have 2 values : 24H means that we select the first valu
 
 3) Create all queries, one per period. You just have to change the "23" to any value and the GROUP BY value in the inner query.
 
-Important note : you have to select a period range that can be repeated N time in a day. It does work with 1/2/3/4/6/8/12, but not with time range values. Example : one day can be divided in 4 ranges of 6h (4*6=24). But 24h cannot be equaly divided by 10h. If you start Monday at 0:0, you will have a group for 0~10h then 10~20. and then 20 to .. 6AM. And 6 to 16, etc etc. You time range is Ok the first day but then not anymore aligned the other days. If your time range is specific, you will have to make different queries and then add them. 
+Important note : you have to select a period range that can be repeated N time in a day. It does work with 1/2/3/4/6/8/12, but not with time range values. If your time range is specific, you will have to make different queries and then add them. 
+> Example : one day can be divided in 4 ranges of 6h (4*6=24). But 24h cannot be equaly divided by 10h. If you start Monday at 0:0, you will have a group for 0:00-10:00 then 10:00-20:00. and then 20:00 to .. 6:00. And 6:00 to 16:00, etc etc. You time range is Ok the first day but then not anymore aligned the other days.
 
 In my case, I will need 4 periods : 
-> 11PM to 2AM > period of 3h
-> 2AM to 6AM > period of 4h
-> 6AM to 7AM > period of 1h
-> 7AM to 11pm > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
+
+- 11PM to 2AM > period of 3h
+
+- 2AM to 6AM > period of 4h
+
+- 6AM to 7AM > period of 1h
+
+- 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
+
 
 4) Add all queries and apply a price on them.
