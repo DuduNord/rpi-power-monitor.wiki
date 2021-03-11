@@ -1,1 +1,1 @@
-# How to se Influx without Grafana ? See below.
+# How to use Influx without Grafana ? See below.
