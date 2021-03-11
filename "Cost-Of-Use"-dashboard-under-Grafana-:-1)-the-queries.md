@@ -1,9 +1,11 @@
 ## WHAT I WANT TO DO :
 My target is to use in Grafana some queries to get a cost of use with specific time range, because you may have different energy prices during the day or night or during the WeekEnd. So we have to find the right queries to implement in Grafana. 
 
-If you thint that Grafana is not ideal to try and find the right query, or if it does not work or if you have some difficulties to understand why, you can try to get access to Influx directly (under Putty or equivalent terminal). Then, when it will work, you can implement the right queries in Grafana.
+If you think that Grafana is not ideal to try and find the right query, or if it does not work or if you have some difficulties to understand why, you can try to get access to Influx directly (under Putty or equivalent terminal). Then, when it will work, you can implement the right queries in Grafana.
 But you have in Grafana a button called "Query inspector". You can see the exact query that is send to Influx and the result from Influx, in a nice formating. You can also download the data/table under CSV/XLS format to make your own verification. That's what I used. if you want to try under Putty, let's see the specific page in my Wiki.
 
+### Cost of Use 
+The idea is to 
 
 ### Deep in the query detail ### 
 I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day : 
