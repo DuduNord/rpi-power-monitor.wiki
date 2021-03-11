@@ -8,15 +8,6 @@ I have also tried to implement some hardware trick to force the analog signals t
 My target is to use in Grafana some queries to get a cost of use with specific time range, becasue you may have different energy prices during the day (price may be different during the night than during normal day). So we have to find the right queries to implement them Grafana. But Grafana is not ideal to try and find the right sentence. And if it does not work, you amy have some difficulties to understand why. So let's start with Influx directly and then, when it will work, let see how to implement in Grafana.
 > Note : you have in Grafana a button called "Query inspector". You can see the exact query that is send to Influx and the result from Influx. If Influx report a table, you can also see some details. But the formating is not easy to read.
 
-You can run first ``` docker ps ``` to have the name of influx in docker. I think the important name is the one in the "NAMES" column. In my case "influx"
-
-To get access to the CLI of Influx : ``` docker exec -it influx /bin/bash ``` you can quit with ``` exit ```
-
-You can also run some queries like Grafana does with : ``` curl -G -i http://localhost:8086/query?db=power_monitor --data-urlencode "q=SELECT integral("power") /3600000 FROM "raw_cts" WHERE ("ct" = '0') AND time >= now() - 12h" ``` but the result not not easy at all to read because the result is not formated in a nice table to read. You can only copy/paste in Excel and then format as you need.
-
-Once you are in the CLI, you can first check if you can find the database with ``` influx -execute 'SHOW DATABASES' ```  > it should list your databases, including "power_monitor". Then to query Influx, try this : ``` influx -database 'power_monitor' -execute 'SELECT last("voltage") FROM "voltages"' -format 'json' -pretty ``` or ``` influx -database 'power_monitor' -execute 'SELECT last("voltage") FROM "voltages"' ``` 
-
-You can type ``` influx --help ``` to get the possible commands. you can see that you can change the result format by addin/changing ``` -format 'json' ``` or ``` -format 'csv' ``` (column is the default one, so adding this or use no format would give the same thing)
 
 ### Deep in the query detail ### 
 I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day : 
