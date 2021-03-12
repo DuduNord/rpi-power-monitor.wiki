@@ -16,8 +16,12 @@ If you have a 2 terminal jack connector with no internal resistor, you can try t
 
 The result will be that :
 
+When the CT is connected, the ring 1 will be connected to pin 3 through the CT's jack plug. This does connect the sense resistor to BIAS_V, for the measurement. Also pin 2 and pin 10 is disconnected, that disconnect also R102.
+When the CT is not connected, the ring 1 and pin 3 are not connected, but pin 10 and pin 2 are connected. The result is quite simple : the input of the ADC is connected to GND through R102. The RPI can then detect that the CT is not connected and avoid to measure this channel. But also the VREF is not tied to GND and then does not waste some current by sourcing it through R101+R102.
 
 **Please note that this trick will be only valid if the python program does handle this.**
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/jack_connect.png)
 
 I also think that it would be easier to have a VREF at VIN/2. Some parts do exist with the internal resistor divider. The package would be then easier to mount. But you would be limited in the part selection. 
 
