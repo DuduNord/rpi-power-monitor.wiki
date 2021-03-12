@@ -1,5 +1,5 @@
-See here the schematic that I have implemented :
-![docs/Schematic.png](docs/Schematic.png)
+See below the schematic that I have implemented, and the layout :
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/Schematic.png)
 
 I have also tried to implement some hardware trick to force the analog signals to GND when the current probe is not inserted. Depending on your current probe and its jack connector, you will have to mount some resistors and leave the other not mounted. The easiest would be with a 2 terminal jack connector, but most of the time the probe is shipped with a 3 contact connector, with the middle one not connected. 
 
