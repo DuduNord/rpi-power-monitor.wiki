@@ -1,5 +1,5 @@
 See below the schematic that I have implemented, and the layout. 
-The EasyEDA files (layout and schematic) and the corresponding PDF are located here : [https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/Layout%20pack.zip](Layout pack.zip)
+The EasyEDA files (layout and schematic) and the corresponding PDF are located here : https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/Layout%20pack.zip
 
 In this hardware, I have implemented a LDO to generate a 4,2V. Why 4,2V ? Good questions... In fact the ADC does have a lower sampling rate at 3,3V than at 5V. The sampling rate is the number of measurement per second that you can have. The highest, the best of course.
 To try to increase the sampling rate, we have to increase the power supply of the ADC. But we have to take care about the digital interface, because the ADC with a 5V power, will wait and generate 5V signals. This is really dangerous for the PI that can only support a 3.3V signal. Also the ADC can only understand a voltage above 0.7V as a '1'. This is why we have then a voltage of 4,2V. You can see then :
