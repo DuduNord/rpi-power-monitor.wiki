@@ -5,7 +5,13 @@ If you think that Grafana is not ideal to try and find the right query, or if it
 But you have in Grafana a button called "Query inspector". You can see the exact query that is send to Influx and the result from Influx, in a nice formating. You can also download the data/table under CSV/XLS format to make your own verification. That's what I used. if you want to try under Putty, let's see the specific page in my Wiki.
 
 ### Cost of Use to implement
-The idea is to 
+The idea is to implement these different ranges : 
+1. low cost between 11PM and 2AM and from 6AM to 7AM
+2. super low cost between 2AM and 6AM
+3. normal cost between 7AM and 23PM
+
+ ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/PlageHoraire.png)
+I need then to find a way to run queries for each range, add the low cost ranges and apply a price.
 
 ### Deep in the query detail ### 
 I found this website explaining how to create a time range in Influx with a query in a query : https://stackoverflow.com/questions/42819058/query-influxdb-for-specific-hours-every-day : 
