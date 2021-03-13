@@ -84,13 +84,9 @@ In my case, I will need 4 periods :
 ### 4) Add all queries and apply a price on them.
 
 You can still use variable for the prices. Grafana does require "." and not ",". I decided to avoid dot in Grafana. So i need to divide again by 10000 because my price is like "0.1234€ per kWh". I enter then 1234 as the price for one range.
-
-### Grafana interface ###
-
-When I checked the different tools, I found that we can really customise the panels. And also make some calculation.
-
-#### GRAPH ####
-
-The graph is used to get an overview over a time range. What you can customise : 
-
-- you can add many different queries (starting from A) to see on a same graph different curves. You can for example see on a same graph all the period you would have to create
+```
+select first("integral") from (
+SELECT integral("power")  / 3600000 * $SuperCreuse /10000 FROM "raw_cts" WHERE  $timeFilter GROUP BY time($Range1Duration,-$DayLightSaving+$Range1Hour)
+) WHERE time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour) GROUP BY time(24h,-$DayLightSaving+$Range1Hour)
+```
+where "$SuperCreuse /10000" is the cost of one kWh.
