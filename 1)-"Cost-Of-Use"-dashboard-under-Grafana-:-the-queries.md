@@ -104,7 +104,11 @@ In my case, I will need 4 periods :
 
 - 6AM to 7AM > period of 1h
 
-- 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later (see point 1)
+- 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later through Grafana (see point 1)
+
+The total result, one dot per day per time range. 
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerAllQueries.png)
 
 ### 5) Add all queries and apply a price on them.
 
@@ -115,3 +119,7 @@ SELECT integral("power")  / 3600000 * $SuperCreuse /10000 FROM "raw_cts" WHERE  
 ) WHERE time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour) GROUP BY time(24h,-$DayLightSaving+$Range1Hour)
 ```
 where "$SuperCreuse /10000" is the cost of one kWh.
+
+Here you can see the graph (to see the different results per day), but also the final total value that will be implemented in Grafana 👍 
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerAllQueriesPrice.png)
