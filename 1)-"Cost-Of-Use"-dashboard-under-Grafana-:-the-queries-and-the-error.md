@@ -130,6 +130,8 @@ What would give these queries for a normal load ? See below for a heater, over 2
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/HeaterOverview.png)
 
 With my boiler, I have sometime this (here for the energy requested for the 3rd of March) :
-![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerError.png)
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerErrorTable.png)
 
-Where is the error ? The period queries for the orange time ranges do take partial periods
+Where is the error ? We can see that the total energy for Pleine1 and Pleine2 are not equal to 0, when the graph does show only ~0Wh values. Why ? Let's see the raw data (table on the right). We see 2 lines that are not empty. The line for the 3rd of March is indeed at 0. But the  
+
+The period queries for the orange time ranges do take partial periods
