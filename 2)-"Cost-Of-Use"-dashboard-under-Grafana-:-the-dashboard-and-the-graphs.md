@@ -9,6 +9,6 @@ The graph is used to get an overview over a time range. What you can customise :
 * GREEN ARROW : the "Legend" menu does allow to make some calculation with all numbers, like total, You can add on the bottom of the graph some calculation for each serie, like the total, mean, max... It is displayed then, per serie, at the bottom of the graph
 * PURPLE ARROW : In "Time Region", you can add some vertical lines and/or some area, and select the color. I use this to highlight the different time range. You can also highlight the weeks of the day or the weekend.
 
-
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GrafanaGraph.png)
 
 # NUMBERS
