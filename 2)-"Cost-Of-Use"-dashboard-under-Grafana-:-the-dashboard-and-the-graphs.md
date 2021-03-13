@@ -24,4 +24,6 @@ There are also 2 options that are very nice:
 We have our data and need now to rework them to concatenate the ranges togeher. This will be in TRANSFORM tab. 
 * ADD FIELD FROM CALCULATION : this is used to concatenate 2 series in a new one. I made 2, to concatenate the 2 normal price range and the 2 low cost range. You can see the old series (GRAY) and the 3 new (ORANGE). You can also see the 3rd "ADD FIELD FROM CALCULATION" to calculate the total price. Here I will create the value called "TOTAL" (PURPLE) that is the sum of the selected series (GRAY).
 * ORGANIZE FIELD : this is used to hide and arrange the different values. You can also change the name, if you want. Here I do not need to show the series that have been added (Pleine1/2 and Creuse1/2), this is done with the small eyes in YELLOW box.
+
+IMPORTANT : each operation in this TRANSFORM tab are made one after each other. For example, to arrange the numbers and hide some, you need first to create all. So make sure to add the series before ordering them.
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GrafanaValueTransform.png)
