@@ -10,7 +10,8 @@ The idea is to implement these different ranges :
 2. super low cost between 2AM and 6AM
 3. normal cost between 7AM and 23PM
 
- ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/PlageHoraire.png)
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/PlageHoraire.png)
+
 I need then to find a way to run queries for each range, add the low cost ranges and apply a price.
 
 ### Deep in the query detail ### 
@@ -40,8 +41,17 @@ From the query/webpage above and Influx help (https://docs.influxdata.com/influx
 > we will have then plenty of values, one every _x_h, starting at the beggining of our time range
 * then select the first value every day, because we only care about the first time period.
 
+A graph for the first range, starting at 2AM and for a duration of 4h : 
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/TimeRangeExplanation.png)
 
-I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries. Let's continue.
+**VERY IMPORTANT :** you have to select a period range that can be repeated N time in a day. It does work with 1/2/3/4/6/8/12, but not with time range values. If your time range is specific, you will have to make different queries and then add them. 
+> Example : one day can be divided in 4 ranges of 6h (4*6h=24h). But 24h cannot be equaly divided by 10h. If you start Monday at 00:00, you will have a group for 0:00-10:00 then 10:00-20:00. and then 20:00 to .. 6:00 the next day. And thne 6:00 to 16:00, etc etc. You time range is Ok the first day but then not anymore aligned the other days. Remember that you need the first falue of each day !!
+
+For the long "normal price" range, we have then to make 2 different queries, because a single time range of 16h would not work.
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/TimeRangeExplanation-8hrange.png)
+
+For the real queries, I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries. Let's continue.
 
 ### 2) Create one query that will calculate the energy per hour
 
@@ -60,7 +70,7 @@ All these values are entered in the dahsboard as "constant" variables (dashboard
 
 **What does it do ?** It report a table of energy value, each value reprents one time range ("Range1Duration" = 4h). BUT the first value is delayed by "-$DayLightSaving+$Range1Hour" here 2h - 1h. 
 
-Note that David recommend to use the universal time to store the data. Then Grafana can deal automatially with the local time. I did not do this and need to update my RPI time. But this will have an impact on the measurement. I need to make this one day.... Also in Grafana, I use the browser time. 
+Note that David recommend to use the universal time to store the data. Then Grafana can deal automatially with the local time. I did not do this and need to update my RPI time. But this will have an impact on the measurement. I need to make this one day.... Also in Grafana, I use the browser time. Honestly I am not sure if this would work with this "Cost Of Use" dashboard. If someone can try...
 
 ### 3) Then we just have to select the first value every day :  
 ```
@@ -71,14 +81,11 @@ SELECT integral("power") /3600 FROM "raw_cts" WHERE ("ct" = '2') AND $timeFilter
 where 
 * first("integral") is the fist value of a table, instead of "mean" or "total"
 * I select "integral" becasue my previous query does return some "integral" calculations
-* "GROUP BY time(24h", does give me only one falue per day, everyday. 
+* "GROUP BY time(24h", does give me only one falue per day, everyday. It will group only one value, the first one of the day.
 * "-$DayLightSaving+$Range1Hour" is the same delay than in the previous query (we need to be aligned)
-I am not sure if the time parameter "time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour)" can be changed. 
+I am not sure if the time parameter "time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour)" can be changed. I tried to swap the time conditions but it reported no data....
 
 ### 4) Create all queries, one per period. 
-
-**VERY IMPORTANT :** you have to select a period range that can be repeated N time in a day. It does work with 1/2/3/4/6/8/12, but not with time range values. If your time range is specific, you will have to make different queries and then add them. 
-> Example : one day can be divided in 4 ranges of 6h (4*6=24). But 24h cannot be equaly divided by 10h. If you start Monday at 0:0, you will have a group for 0:00-10:00 then 10:00-20:00. and then 20:00 to .. 6:00. And 6:00 to 16:00, etc etc. You time range is Ok the first day but then not anymore aligned the other days.
 
 In my case, I will need 4 periods : 
 
@@ -88,7 +95,7 @@ In my case, I will need 4 periods :
 
 - 6AM to 7AM > period of 1h
 
-- 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
+- 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later (see point 1)
 
 ### 5) Add all queries and apply a price on them.
 
