@@ -30,11 +30,20 @@ SELECT first("mean") FROM (SELECT mean("value") FROM "Energy" WHERE "devicename"
 ```
 Let's try to understand a bit. Everything seems to be around time and how we can group this time. Seems logic, isn't it ? 
 
-Let's also remind what I want to do : my energy does cost more between 7AM and 11PM. But there are 2 other power ranges : super cheap from 2 to 6AM and cheap only from 11PM to 2AM and from 6AM to 7AM. So i need to sum the energy in these ranges, everyday. I have in my loads a boiler that works only from 2AM. So this will really easy to make some measurements on this : all power range should be at 0, but the 2 to 6AM should have 100% of the power. And I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries.
+### 1) Explanation
 
-From the query/webpage above and Influx help (https://docs.influxdata.com/influxdb/v1.7/query_language/data_exploration/#group-by-time-intervals-and-fill), the process would be 
+Let's remind what I want to do : my energy does cost more between 7AM and 11PM. But there are 2 other power ranges : super cheap from 2 to 6AM and cheap only from 11PM to 2AM and from 6AM to 7AM. So I need to sum the energy in these ranges, everyday. I have in my loads a boiler that works only from 2AM. So this will really easy to make some measurements on this : all power range should be at 0, but the 2 to 6AM should have 100% of the power. 
 
-### 1) Create one query that will calculate the energy per hour ### 
+From the query/webpage above and Influx help (https://docs.influxdata.com/influxdb/v1.7/query_language/data_exploration/#group-by-time-intervals-and-fill), the process would be for each period :
+* calculate the consumed energy by period of _x_h (depending on the time range yuo calculate)
+* delay the start of the _x_h integration (watt * hour / 1000 = kWh) to be aligned with the time range starting hour
+> we will have then plenty of values, one every _x_h, starting at the beggining of our time range
+* then select the first value every day, because we only care about the first time period.
+
+
+I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries. Let's continue.
+
+### 2) Create one query that will calculate the energy per hour
 
 I decided to use Wh instead of kWh, if you want kWh, you need to divide by 3600000 instead of 3600 :
 
@@ -53,7 +62,7 @@ All these values are entered in the dahsboard as "constant" variables (dashboard
 
 Note that David recommend to use the universal time to store the data. Then Grafana can deal automatially with the local time. I did not do this and need to update my RPI time. But this will have an impact on the measurement. I need to make this one day.... Also in Grafana, I use the browser time. 
 
-### 2. Then we just have to select the first value every day :  
+### 3) Then we just have to select the first value every day :  
 ```
 select first("integral") from (
 SELECT integral("power") /3600 FROM "raw_cts" WHERE ("ct" = '2') AND $timeFilter GROUP BY time($Range1Duration,-$DayLightSaving+$Range1Hour)
@@ -66,7 +75,7 @@ where
 * "-$DayLightSaving+$Range1Hour" is the same delay than in the previous query (we need to be aligned)
 I am not sure if the time parameter "time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour)" can be changed. 
 
-3) Create all queries, one per period. 
+### 4) Create all queries, one per period. 
 
 **VERY IMPORTANT :** you have to select a period range that can be repeated N time in a day. It does work with 1/2/3/4/6/8/12, but not with time range values. If your time range is specific, you will have to make different queries and then add them. 
 > Example : one day can be divided in 4 ranges of 6h (4*6=24). But 24h cannot be equaly divided by 10h. If you start Monday at 0:0, you will have a group for 0:00-10:00 then 10:00-20:00. and then 20:00 to .. 6:00. And 6:00 to 16:00, etc etc. You time range is Ok the first day but then not anymore aligned the other days.
@@ -81,7 +90,7 @@ In my case, I will need 4 periods :
 
 - 7AM to 11PM > period of 16h, splitted in 2 periods of 8h (starting at 7AM and 3PM) that I will add later
 
-### 4) Add all queries and apply a price on them.
+### 5) Add all queries and apply a price on them.
 
 You can still use variable for the prices. Grafana does require "." and not ",". I decided to avoid dot in Grafana. So i need to divide again by 10000 because my price is like "0.1234€ per kWh". I enter then 1234 as the price for one range.
 ```
