@@ -16,10 +16,11 @@ The graph is used to get an overview over a time range. What you can customise :
 If you want to display numbers instead of a graph, you can use a "STAT" button that you can select in "Visualisation" tab (on the right).
 * GREEN BOX : You can reuse the same queries than before and ask the "STAT" tool to make a sum of all values, to get the total. This is done in the "Display" tab. You will have SHOW tab and can select the button "CALCULATE". Just below, a drop-down menu to show the formula (Total, First, Last, Mean...). You can ten play with other options.
 You can then enter the queries you want. In my case, I use this with 5 queries to get the cost per time range.
-![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GrafanaValue.png)
 
 There are also 2 options that are very nice:
 * RED BOX : Instead of using queries, you can reuse another graph from the dashboard. To do so, you have to tell Grafana that you want to use something in the dashboard instead of the "Power_Monitor" database and queries. Then you can select the graph that will be used. Once you select it, you will see the 5 differents datas that are calculated.
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GrafanaValue.png)
+
 We have our data and need now to rework them to concatenate the ranges togeher. This will be in TRANSFORM tab. 
 * ADD FIELD FROM CALCULATION : this is used to concatenate 2 series in a new one. I made 2, to concatenate the 2 normal price range and the 2 low cost range. You can see the old series (GRAY) and the 3 new (ORANGE). You can also see the 3rd "ADD FIELD FROM CALCULATION" to calculate the total price. Here I will create the value called "TOTAL" (PURPLE) that is the sum of the selected series (GRAY).
 * ORGANIZE FIELD : this is used to hide and arrange the different values. You can also change the name, if you want. Here I do not need to show the series that have been added (Pleine1/2 and Creuse1/2), this is done with the small eyes in YELLOW box.
