@@ -123,3 +123,10 @@ where "$SuperCreuse /10000" is the cost of one kWh.
 Here you can see the graph (to see the different results per day), but also the final total value that will be implemented in Grafana 👍 
 
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerAllQueriesPrice.png)
+
+### 6) Conclusion ? 
+
+What would give these queries for a normal load ? See below for a heater, over 2 days. Is it accurate ? Maybe, I did not compute everything manualy to compare. But I know that I have an issue. Let's see with the boiler.
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/HeaterOverview.png)
+
+With my boiler, i had sometime this :
