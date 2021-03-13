@@ -16,4 +16,5 @@ The graph is used to get an overview over a time range. What you can customise :
 If you want to display numbers instead of a graph, you can use a "STAT" button that you can select in "Visualisation" tab (on the right).
 * GREEN BOX : You can reuse the same queries than before and ask the "STAT" tool to make a sum of all values, to get the total. This is done in the "Display" tab. You will have SHOW tab and can select the button "CALCULATE". Just below, a drop-down menu to show the formula (Total, First, Last, Mean...). You can ten play with other options.
 There are 2 options that are very nice:
-* RED BOX : Instead of using queries, you can reuse another graph from the dashboard. 
+* RED BOX : Instead of using queries, you can reuse another graph from the dashboard. To do so, you have to tell Grafana that you wan to use something in the dashboard instead of the "Power_Monitor" database and queries. Then you can select the graph that will be used. Once you select it, you will see the 5 differents datas that are calculated.
+We have our data and need now to rework them to concatenate the ranges togeher. This will be in TRANSFORM tab.
