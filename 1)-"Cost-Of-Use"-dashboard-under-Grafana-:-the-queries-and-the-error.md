@@ -129,4 +129,7 @@ Here you can see the graph (to see the different results per day), but also the 
 What would give these queries for a normal load ? See below for a heater, over 2 days. Is it accurate ? Maybe, I did not compute everything manualy to compare. But I know that I have an issue. Let's see with the boiler.
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/HeaterOverview.png)
 
-With my boiler, i had sometime this :
+With my boiler, I have sometime this (here for the energy requested for the 3rd of March) :
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerError.png)
+
+Where is the error ? The period queries for the orange time ranges do take partial periods
