@@ -134,4 +134,4 @@ With my boiler, I have sometime this (here for the energy requested for the 3rd 
 
 Where is the error ? We can see that the total energy for Pleine1 and Pleine2 are not equal to 0, when the graph does show only ~0Wh values. Why ? Let's see the raw data (table on the right) for "Pleine1". We see 2 lines that are not empty. The line for the 3rd of March is indeed at 0kWh. But the 2nd of March is equal to the total of the 3rd. I tried different date and this is always the same : the gost value (orange) is equal to the total value in "overview global" graph, circled in purple. Seems that Pleine1 and Pleine2 have the same issue, then report the same value. 
 
-The period queries for the orange time ranges do take partial periods
+it seems that the query does take the uncomplete time range as the first one. And the first one is from 11PM to 6AM, that take the SuperLowCost period. I do not know how to remove this.
