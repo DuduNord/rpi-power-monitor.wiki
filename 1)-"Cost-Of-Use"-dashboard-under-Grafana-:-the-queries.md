@@ -51,7 +51,8 @@ For the long "normal price" range, we have then to make 2 different queries, bec
 
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/TimeRangeExplanation-8hrange.png)
 
-For the real queries, I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries. Let's continue.
+For the real queries, I will focus on the graph, I will explain why in the next wiki page. So you can create a graph with these queries. Let's continue. And first let's see what our boiler has used in the last 2 days per 30m range (not 1h) (the lines do show the different cost ranges) :
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerDetail.png)
 
 ### 2) Create one query that will calculate the energy per hour
 
@@ -72,6 +73,10 @@ All these values are entered in the dahsboard as "constant" variables (dashboard
 
 Note that David recommend to use the universal time to store the data. Then Grafana can deal automatially with the local time. I did not do this and need to update my RPI time. But this will have an impact on the measurement. I need to make this one day.... Also in Grafana, I use the browser time. Honestly I am not sure if this would work with this "Cost Of Use" dashboard. If someone can try...
 
+The result for the boiler : you can see 6 green dots per day, because there is 6 periods of 4h in a day (6*4h=24h) :
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerFirstQuery.png)
+
 ### 3) Then we just have to select the first value every day :  
 ```
 select first("integral") from (
@@ -84,6 +89,10 @@ where
 * "GROUP BY time(24h", does give me only one falue per day, everyday. It will group only one value, the first one of the day.
 * "-$DayLightSaving+$Range1Hour" is the same delay than in the previous query (we need to be aligned)
 I am not sure if the time parameter "time > ('2021-01-01T00:00:00Z' -$DayLightSaving+$Range1Hour)" can be changed. I tried to swap the time conditions but it reported no data....
+
+With our boiler, you can see that we have then only one dot per day that is the first value of one 24h (GROUP BY 24h). The others have disaperaed.
+
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerFullQuery.png)
 
 ### 4) Create all queries, one per period. 
 
