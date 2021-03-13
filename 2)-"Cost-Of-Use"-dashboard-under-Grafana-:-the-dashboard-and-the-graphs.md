@@ -2,9 +2,13 @@ When I checked the different tools, I found that we can really customise the pan
 
 # GRAPH
 The graph is used to get an overview over a time range. What you can customise : 
-* You need to add the 5 different queries (starting from A, one per period) to see on a same graph different curves. 
-* You can change the color of each curves
-* You can add on the bottom of the graph some calculation for each serie, like the total
-* You can add some vertical lines and/or some area, and select the color. I use this to highlight the different time range. You can also highlight the weeks of the day or the weekend.
+* RED ARROW : You need to add the 5 different queries (starting from A, one per period) to see on a same graph different curves. 
+* ORANGE ARROW : in the Field menu or in the Axis menu, you can change the unit (€, Wh, KWh). If you select Wh, Grafana will change automatically to KWh if needed.
+* BLUE ARROW : in Series Overrides, you can change the color of each curves and some other parameters. You have to write first the serie's name in "Alias" box
+* PINK ARROW : "Display" does allow you to change the graph in line, bar, points, change the dot size, etc.
+* GREEN ARROW : the "Legend" menu does allow to make some calculation with all numbers, like total, You can add on the bottom of the graph some calculation for each serie, like the total, mean, max... It is displayed then, per serie, at the bottom of the graph
+* PURPLE ARROW : In "Time Region", you can add some vertical lines and/or some area, and select the color. I use this to highlight the different time range. You can also highlight the weeks of the day or the weekend.
+
+
 
 # NUMBERS
