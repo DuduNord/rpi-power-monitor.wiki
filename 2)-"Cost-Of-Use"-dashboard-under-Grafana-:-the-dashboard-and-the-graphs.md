@@ -1,4 +1,5 @@
 When I checked the different tools, I found that we can really customise the panels. And also make some calculation.
+Every query and serie calculation/organisation are done in the bottom of the page, in Query and Transform tabs. The color/visual effects are done in the options on the right.
 
 # GRAPH
 The graph is used to get an overview over a time range. What you can customise : 
@@ -12,3 +13,7 @@ The graph is used to get an overview over a time range. What you can customise :
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GrafanaGraph.png)
 
 # NUMBERS
+If you want to display numbers instead of a graph, you can use a "STAT" button that you can select in "Visualisation" tab (on the right).
+* GREEN BOX : You can reuse the same queries than before and ask the "STAT" tool to make a sum of all values, to get the total. This is done in the "Display" tab. You will have SHOW tab and can select the button "CALCULATE". Just below, a drop-down menu to show the formula (Total, First, Last, Mean...). You can ten play with other options.
+There are 2 options that are very nice:
+* RED BOX : Instead of using queries, you can reuse another graph from the dashboard. 
