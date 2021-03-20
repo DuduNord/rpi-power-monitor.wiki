@@ -141,3 +141,4 @@ What I understand is that Grafana fill the left portion of the graph, even if it
 * But the total value, circled in blue, does also take in account the time periode before 7AM. And you can see with my mouse that Grafana report also a value for this period. This value is equal to the sum of the energy from 0 to 7AM. it is not plotted, but Grafana does add this to the Range3 total value...
 
 This is this first value that I can't remove.
+![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/GroupByError.png)
