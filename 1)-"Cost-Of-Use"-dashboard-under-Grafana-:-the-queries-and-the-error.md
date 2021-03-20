@@ -132,6 +132,12 @@ What would give these queries for a normal load ? See below for a heater, over 2
 With my boiler, I have sometime this (here for the energy requested for the 3rd of March) :
 ![](https://github.com/DuduNord/rpi-power-monitor/blob/master/docs/BoilerIssueTable2.png)
 
-Where is the error ? We can see that the total energy for Pleine1 and Pleine2 are not equal to 0, when the graph does show only ~0Wh values. Why ? Let's see the raw data (table on the right) for "Pleine1". We see 2 lines that are not empty. The line for the 3rd of March is indeed at 0kWh. But the 2nd of March is equal to the total of the 3rd. I tried different date and this is always the same : the gost value (orange) is equal to the total value in "overview global" graph, circled in purple. Seems that Pleine1 and Pleine2 have the same issue, then report the same value. 
+Where is the error ? We can see that the total energy for Pleine1 and Pleine2 are not equal to 0, when the graph does show only ~0Wh values. Why ? Let's see the raw data (table on the right) for "Pleine1". We see 2 lines that are not empty. The line for the 3rd of March is indeed at 0kWh and then plotted at 0. But the 2nd of March (day before that is not plotted) is equal to the total of the 3rd. I tried different date and this is always the same : the "gost" value (orange) is equal to the total value in "overview global" graph, circled in purple. Seems that Pleine1 and Pleine2 have the same issue, then report the same value. 
 
-it seems that the query does take the uncomplete time range as the first one. And the first one is from 11PM to 6AM, that take the SuperLowCost period. I do not know how to remove this.
+What I understand is that Grafana fill the left portion of the graph, even if it does not show the 2kW plot. This is maybe easier to explain like this :
+* The blue star is the position of my mouse and Grafana does give me the data value for this hour
+* The green plots is the energy per hour. The Orange (not really visible) is the energy for range 3, from 7AM and for a duration of 8h
+* You can see that the orange serie does give one unique value a 7AM at 0kW. This is normal because we ask to plot only the first point in this time range. In the table before, the first value in the slected time range is 0kw.
+* But the total value, circled in blue, does also take in account the time periode before 7AM. And you can see with my mouse that Grafana report also a value for this period. This value is equal to the sum of the energy from 0 to 7AM. it is not plotted, but Grafana does add this to the Range3 total value...
+
+This is this first value that I can't remove.
